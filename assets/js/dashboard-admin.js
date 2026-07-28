@@ -16,10 +16,15 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     // Display Statistics
-    document.getElementById("totalReports").textContent = stats.totalReports;
-    document.getElementById("pendingReports").textContent = stats.pendingReports;
-    document.getElementById("progressReports").textContent = stats.progressReports;
-    document.getElementById("resolvedReports").textContent = stats.resolvedReports;
+    const statIds = ["totalReports", "pendingReports", "progressReports", "resolvedReports"];
+
+    statIds.forEach((id) => {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = stats[id];
+        }
+    });
 
     // Current Date
     const today = new Date();
@@ -34,82 +39,78 @@ document.addEventListener("DOMContentLoaded", function () {
         })
     );
 
-    // Sidebar Active Menu
+    // Sidebar navigation
     const menuItems = document.querySelectorAll(".menu li");
+    const menuLinks = document.querySelectorAll(".menu a");
 
-    menuItems.forEach(item => {
-        item.addEventListener("click", function () {
+    menuLinks.forEach((link) => {
+        const parentItem = link.closest("li");
+        const label = link.textContent.trim();
 
-            menuItems.forEach(i => i.classList.remove("active"));
+        if (label === "Reports") {
+            link.setAttribute("href", "../report%20A%20.html");
+        }
 
-            this.classList.add("active");
+        if (!parentItem || parentItem.classList.contains("logout")) {
+            return;
+        }
+
+        link.addEventListener("click", function (event) {
+            const href = this.getAttribute("href");
+
+            if (!href || href === "#") {
+                event.preventDefault();
+                alert("This section is coming soon.");
+                return;
+            }
+
+            menuItems.forEach((item) => item.classList.remove("active"));
+            parentItem.classList.add("active");
         });
     });
 
     // Card Hover Animation
     const cards = document.querySelectorAll(".dashboard-card");
 
-    cards.forEach(card => {
-
+    cards.forEach((card) => {
         card.addEventListener("mouseenter", () => {
-
             card.style.transform = "translateY(-8px)";
             card.style.transition = "0.3s";
-
         });
 
         card.addEventListener("mouseleave", () => {
-
             card.style.transform = "translateY(0)";
-
         });
-
     });
 
     // Logout Button
     const logoutBtn = document.querySelector(".logout");
 
     if (logoutBtn) {
-
         logoutBtn.addEventListener("click", function (e) {
-
             e.preventDefault();
 
             const confirmLogout = confirm("Are you sure you want to logout?");
 
             if (confirmLogout) {
-
                 alert("Logged out successfully!");
-
-                // Change this later to your login page
                 window.location.href = "login.html";
-
             }
-
         });
-
     }
 
     // New Announcement Button
     const announceBtn = document.querySelector(".btn-success");
 
     if (announceBtn) {
-
-        announceBtn.addEventListener("click", function () {
-
+        announceBtn.addEventListener("click", function (e) {
+            e.preventDefault();
             alert("Announcement module will be added soon.");
-
         });
-
     }
 
     // Auto Refresh Dashboard Every 30 Seconds
     setInterval(() => {
-
         console.log("Refreshing dashboard data...");
-
-        
-
     }, 30000);
-
 });

@@ -69,6 +69,15 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    const currentPath = window.location.pathname.split("/").pop();
+    menuLinks.forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        const targetPath = href.split("/").pop();
+        if (targetPath && currentPath === targetPath) {
+            link.closest("li")?.classList.add("active");
+        }
+    });
+
     // Card Hover Animation
     const cards = document.querySelectorAll(".dashboard-card");
 
@@ -100,12 +109,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // New Announcement Button
-    const announceBtn = document.querySelector(".btn-success");
+    const announceBtn = document.getElementById("newAnnouncementBtn");
 
     if (announceBtn) {
         announceBtn.addEventListener("click", function (e) {
             e.preventDefault();
-            alert("Announcement module will be added soon.");
+            window.location.href = "../announcements.html?open=add";
         });
     }
 

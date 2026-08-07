@@ -47,37 +47,44 @@
             </li>
 
             <li>
-                <a href="#">
+                <a href="map.html">
                     <i class="bi bi-map"></i>
                     Map View
                 </a>
             </li>
 
             <li>
-                <a href="#">
+                <a href="resident.html">
                     <i class="bi bi-people"></i>
                     Residents
                 </a>
             </li>
 
             <li>
-                <a href="#">
+                <a href="categories.html">
                     <i class="bi bi-tags"></i>
                     Categories
                 </a>
             </li>
 
             <li>
-                <a href="#">
+                <a href="notifications.html">
                     <i class="bi bi-bell"></i>
                     Notifications
                 </a>
             </li>
 
             <li>
-                <a href="#">
+                <a href="settings.html">
                     <i class="bi bi-gear"></i>
                     Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="account.html">
+                    <i class="bi bi-person-circle"></i>
+                    Account / Profile
                 </a>
             </li>
 
@@ -105,14 +112,7 @@
                 <p>Manage all community problem reports submitted by residents.</p>
             </div>
 
-            <div class="top-actions">
-
-                <button class="btn btn-success export-btn">
-                    <i class="bi bi-download"></i>
-                    Export Reports
-                </button>
-
-            </div>
+            <div class="top-actions"></div>
 
         </header>
 
@@ -142,7 +142,7 @@
 
                         <option>Public Safety and Security Issues</option>
 
-                        <option>Utilities and Public Services such as water supply and electricity concerns</option>
+                        <option>Utilities and Public Services</option>
 
                         <option>Health and Sanitation Issues</option>
 
@@ -236,7 +236,7 @@
 
                     <tbody>
 
-                        <tr data-state="pending">
+                        <tr data-state="pending" class="report-row" data-id="#1001" data-resident="Juan Dela Cruz" data-category="Infrastructure and Public Works Issues" data-location="Purok 1" data-date="July 26, 2026" data-status="Pending" data-priority="Medium" data-description="Large potholes were reported along the main road. Vehicles and motorcycles are having difficulty passing through the area.">
                             <td>#1001</td>
                             <td>Juan Dela Cruz</td>
                             <td>Infrastructure and Public Works Issues</td>
@@ -258,7 +258,7 @@
                             </td>
                         </tr>
 
-                        <tr data-state="in-progress">
+                        <tr data-state="in-progress" class="report-row" data-id="#1002" data-resident="Maria Santos" data-category="Waste Management Problems" data-location="Purok 2" data-date="July 26, 2026" data-status="In Progress" data-priority="Low" data-description="Garbage is piling up near the barangay route and the collection truck has not arrived on schedule.">
                             <td>#1002</td>
                             <td>Maria Santos</td>
                             <td>Waste Management Problems</td>
@@ -279,7 +279,7 @@
                             </td>
                         </tr>
 
-                        <tr data-state="resolved">
+                        <tr data-state="resolved" class="report-row" data-id="#1003" data-resident="Pedro Ramos" data-category="Environmental and Natural Issues" data-location="Purok 5" data-date="July 25, 2026" data-status="Resolved" data-priority="High" data-description="A fallen tree blocked the pathway and was removed by the local maintenance team.">
                             <td>#1003</td>
                             <td>Pedro Ramos</td>
                             <td>Environmental and Natural Issues</td>
@@ -298,7 +298,7 @@
                             </td>
                         </tr>
 
-                        <tr data-state="rejected">
+                        <tr data-state="rejected" class="report-row" data-id="#1004" data-resident="Ana Lopez" data-category="Public Safety and Security Issues" data-location="Purok 3" data-date="July 24, 2026" data-status="Rejected" data-priority="Low" data-description="A report was submitted about a broken streetlight that was not within the maintenance coverage area.">
                             <td>#1004</td>
                             <td>Ana Lopez</td>
                             <td>Public Safety and Security Issues</td>
@@ -317,10 +317,10 @@
                             </td>
                         </tr>
 
-                        <tr data-state="pending">
+                        <tr data-state="pending" class="report-row" data-id="#1005" data-resident="Carlos Reyes" data-category="Utilities and Public Services" data-location="Purok 4" data-date="July 23, 2026" data-status="Pending" data-priority="Medium" data-description="Residents reported weak water pressure in the area and requested follow-up inspection.">
                             <td>#1005</td>
                             <td>Carlos Reyes</td>
-                            <td>Utilities and Public Services such as water supply and electricity concerns</td>
+                            <td>Utilities and Public Services</td>
                             <td>Purok 4</td>
                             <td>July 23, 2026</td>
                             <td><span class="badge bg-warning text-dark status-badge">Pending</span></td>
@@ -404,18 +404,18 @@
 
                             <div class="col-md-6">
 
-                                <p><strong>Report ID:</strong> #1001</p>
-                                <p><strong>Resident:</strong> Juan Dela Cruz</p>
-                                <p><strong>Category:</strong> Road Damage</p>
-                                <p><strong>Status:</strong> Pending</p>
+                                <p><strong>Report ID:</strong> <span id="reportId">#1001</span></p>
+                                <p><strong>Resident:</strong> <span id="reportResident">zoro</span></p>
+                                <p><strong>Category:</strong> <span id="reportCategory">Road Damage</span></p>
+                                <p><strong>Status:</strong> <span id="reportStatus">Pending</span></p>
 
                             </div>
 
                             <div class="col-md-6">
 
-                                <p><strong>Location:</strong> Purok 1</p>
-                                <p><strong>Date:</strong> July 26, 2026</p>
-                                <p><strong>Priority:</strong> High</p>
+                                <p><strong>Location:</strong> <span id="reportLocation">Purok 1</span></p>
+                                <p><strong>Date:</strong> <span id="reportDate">July 26, 2026</span></p>
+                                <p><strong>Priority:</strong> <span id="reportPriority">High</span></p>
 
                             </div>
 
@@ -425,7 +425,7 @@
 
                         <h6>Description</h6>
 
-                        <p>
+                        <p id="reportDescription">
                             Large potholes were reported along the main road.
                             Vehicles and motorcycles are having difficulty
                             passing through the area.

@@ -35,6 +35,39 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    const reportRows = document.querySelectorAll(".report-row");
+    const reportModal = document.getElementById("reportModal");
+
+    reportRows.forEach(row => {
+        row.addEventListener("click", function (event) {
+            if (event.target.closest("button") || event.target.closest("select")) return;
+
+            const modal = new bootstrap.Modal(reportModal);
+            const reportId = this.getAttribute("data-id");
+            const resident = this.getAttribute("data-resident");
+            const category = this.getAttribute("data-category");
+            const location = this.getAttribute("data-location");
+            const date = this.getAttribute("data-date");
+            const status = this.getAttribute("data-status");
+            const priority = this.getAttribute("data-priority");
+            const description = this.getAttribute("data-description");
+
+            if (reportModal) {
+                reportModal.querySelector(".modal-title").textContent = `Report Details - ${reportId}`;
+                reportModal.querySelector("#reportId").textContent = reportId;
+                reportModal.querySelector("#reportResident").textContent = resident;
+                reportModal.querySelector("#reportCategory").textContent = category;
+                reportModal.querySelector("#reportStatus").textContent = status;
+                reportModal.querySelector("#reportLocation").textContent = location;
+                reportModal.querySelector("#reportDate").textContent = date;
+                reportModal.querySelector("#reportPriority").textContent = priority;
+                reportModal.querySelector("#reportDescription").textContent = description;
+            }
+
+            modal.show();
+        });
+    });
+
     const tableBody = document.querySelector("tbody");
     if (tableBody) {
         tableBody.addEventListener("click", function (event) {

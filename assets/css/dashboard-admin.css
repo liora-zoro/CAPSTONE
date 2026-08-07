@@ -13,8 +13,8 @@
 }
 
 body{
-    background:#f4f7f9;
-    color:#333;
+    background:linear-gradient(135deg, #f6fbf8 0%, #eef6f2 100%);
+    color:#233240;
 }
 
 /* =========================
@@ -32,13 +32,14 @@ body{
 
 .sidebar{
     width:260px;
-    background:#1f6f43;
+    background:linear-gradient(180deg, #195f3b 0%, #1f6f43 100%);
     color:#fff;
     position:fixed;
     height:100vh;
     left:0;
     top:0;
     overflow-y:auto;
+    box-shadow:0 8px 25px rgba(10, 70, 42, 0.2);
 }
 
 .logo{
@@ -46,8 +47,8 @@ body{
     align-items:center;
     justify-content:center;
     gap:10px;
-    padding:30px 20px;
-    border-bottom:1px solid rgba(255,255,255,.1);
+    padding:28px 20px;
+    border-bottom:1px solid rgba(255,255,255,.12);
 }
 
 .logo i{
@@ -74,20 +75,27 @@ body{
     gap:12px;
     text-decoration:none;
     color:#fff;
-    padding:14px 18px;
+    padding:13px 16px;
     border-radius:10px;
-    transition:.3s;
+    transition:.25s ease;
     font-size:15px;
+    font-weight:500;
 }
 
 .menu li a:hover{
     background:rgba(255,255,255,.15);
+    transform:translateX(3px);
 }
 
 .menu li.active a{
     background:#fff;
     color:#1f6f43;
-    font-weight:600;
+    font-weight:700;
+    box-shadow:0 6px 15px rgba(0,0,0,.08);
+}
+
+.menu li a{
+    transition:all .25s ease;
 }
 
 .menu li.logout{
@@ -112,23 +120,36 @@ body{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:35px;
+    margin-bottom:28px;
     flex-wrap:wrap;
+    gap:16px;
 }
 
 .welcome h2{
-    font-weight:700;
-    margin-bottom:5px;
+    font-weight:800;
+    margin-bottom:6px;
+    color:#21313c;
+    font-size:28px;
 }
 
 .welcome p{
-    color:#777;
+    color:#6b7a86;
+    margin:0;
 }
 
 .top-actions{
     display:flex;
     align-items:center;
     gap:20px;
+    position:relative;
+    z-index:10;
+}
+
+.top-actions .btn,
+.top-actions a.btn {
+    position:relative;
+    z-index:20;
+    pointer-events:auto;
 }
 
 .profile{
@@ -136,9 +157,10 @@ body{
     align-items:center;
     gap:12px;
     background:#fff;
-    padding:8px 15px;
-    border-radius:12px;
-    box-shadow:0 5px 15px rgba(0,0,0,.05);
+    padding:10px 16px;
+    border-radius:14px;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+    border:1px solid #e9f2ec;
 }
 
 .profile img{
@@ -165,16 +187,19 @@ body{
 .dashboard-card{
     border:none;
     border-radius:18px;
-    padding:25px;
+    padding:24px;
     display:flex;
     align-items:center;
     gap:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
-    transition:.3s;
+    box-shadow:0 12px 30px rgba(17, 68, 41, 0.08);
+    transition:.25s ease;
+    border:1px solid #edf4ef;
+    background:#fff;
 }
 
 .dashboard-card:hover{
-    transform:translateY(-6px);
+    transform:translateY(-5px);
+    box-shadow:0 16px 35px rgba(17, 68, 41, 0.12);
 }
 
 .dashboard-card h3{
@@ -188,14 +213,15 @@ body{
 }
 
 .icon{
-    width:70px;
-    height:70px;
-    border-radius:50%;
+    width:68px;
+    height:68px;
+    border-radius:16px;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:28px;
+    font-size:26px;
     color:#fff;
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.25);
 }
 
 .green{
@@ -221,9 +247,10 @@ body{
 .table-section{
     background:#fff;
     border-radius:18px;
-    padding:25px;
+    padding:24px;
     margin-bottom:30px;
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    box-shadow:0 12px 30px rgba(17, 68, 41, 0.08);
+    border:1px solid #edf4ef;
 }
 
 .table-header{
@@ -249,9 +276,28 @@ body{
 .map-card{
     background:#fff;
     border-radius:18px;
-    padding:25px;
+    padding:24px;
     margin-bottom:30px;
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    box-shadow:0 12px 30px rgba(17, 68, 41, 0.08);
+    border:1px solid #edf4ef;
+}
+
+.announcement-dashboard-card .announcement-list{
+    display:grid;
+    gap:12px;
+}
+
+.announcement-dashboard-card .announcement-item{
+    background:#f7fcf8;
+    border:1px solid #e6f1e8;
+    border-radius:12px;
+    padding:12px 14px;
+}
+
+.announcement-dashboard-card .announcement-item p{
+    margin:6px 0 0;
+    color:#64727b;
+    font-size:14px;
 }
 
 #map{
@@ -281,8 +327,9 @@ body{
 .activity-card{
     background:#fff;
     border-radius:18px;
-    padding:25px;
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    padding:24px;
+    box-shadow:0 12px 30px rgba(17, 68, 41, 0.08);
+    border:1px solid #edf4ef;
 }
 
 .section-title{
